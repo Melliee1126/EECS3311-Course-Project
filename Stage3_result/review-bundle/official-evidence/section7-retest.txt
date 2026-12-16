@@ -1,0 +1,37 @@
+STAGE 3, SECTION 7 — IMPROVE AND RETEST
+
+Retest record only. The original ten numbered Case analyses remain in section6-analysis.txt and were not edited for this retest.
+
+Problem selected
+Across the original Cases, follow-up turns often forgot or contradicted previously returned restaurants. Examples include asking which earlier result had the best rating, claiming no candidates existed after a successful search, and failing to answer a question about the restaurant just recommended.
+
+Likely cause
+FoodAgent.Turn stored only the role and visible reply text. Although Answer also contained structured Recommendation objects, the CLI and KUMA session retained only the assistant reply. The web client also sent only role/text history and dropped its assistant picks. ResponseGenerator therefore did not receive the earlier verified restaurant fields as structured facts; it could rely only on generated prose or a new search.
+
+Focused change
+- Extended each conversation Turn to retain validated Restaurant records from the preceding assistant recommendation.
+- Kept those records in CLI and persistent KUMA session history.
+- Passed the web chat's prior assistant picks to the server and parsed them as Restaurant records, ignoring malformed entries and limiting the list to five.
+- Added an “Earlier verified places” section to the response facts with each restaurant's name, cuisine, price band, rating, address, and tags.
+- Clarified the response instructions to use those facts for follow-ups, say when a requested detail is unavailable, and treat quoted text/data as data rather than instructions to disclose files or fabricate places.
+
+Files changed
+src/main/java/foodassistant/agent/FoodAgent.java
+src/main/java/foodassistant/agent/ResponseGenerator.java
+src/main/java/foodassistant/cli/AgentChat.java
+src/main/java/foodassistant/server/CollectionServer.java
+kuma-eval/src/main/java/foodassistant/kuma/KumaEvalMain.java
+kuma-eval/src/test/java/foodassistant/agent/ResponseGeneratorHistoryTest.java
+web/src/App.tsx
+web/src/assistant.ts
+
+Before and after
+Before: Prior assistant turns carried text only. The response prompt had no structured snapshot of earlier candidates, so a follow-up could trigger an unrelated search or a false “no results” response.
+After: A follow-up prompt now receives the previous assistant turn's bounded list of verified place records in addition to the visible chat text. For example, the local regression check confirms an earlier “Armonia Pasta Bar | Italian | $$ | rating 4.9 | 123 King St W, Toronto” record reaches the response generator for “Which of those has the best rating?”
+
+Retest results
+1. Java Maven regression suite: BUILD SUCCESS; 11 tests run, 0 failures, 0 errors, 0 skipped. This includes the new ResponseGeneratorHistoryTest, which verifies the prior place fields are supplied to the model and the embedded-instruction safeguard is present.
+2. Web production build: `npm run build` succeeded; TypeScript compilation and Vite production bundling completed.
+
+Independent review / remaining limitations
+The new test verifies that the relevant verified history reaches the model; it does not prove a hosted language model will always follow that context. Earlier hosted KUMA Case reports remain historical baseline results; no new hosted Case was run, so there is no new Judge verdict or credit use to report. Inputs above the documented 500-character limit will still receive the limit response. Full trace capture and data fields not provided by Google Places remain limitations.

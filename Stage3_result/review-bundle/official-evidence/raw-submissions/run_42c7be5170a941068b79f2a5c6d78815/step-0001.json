@@ -1,0 +1,146 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Use 500 characters or fewer.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "partial",
+      "reasons": [
+        "mount_boundary:/workspace/supabase.local"
+      ]
+    },
+    "file_diff": {
+      "status": "partial",
+      "reasons": [
+        "mount_boundary:/workspace/supabase.local"
+      ]
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "partial",
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    }
+  },
+  "file_evidence": {
+    "complete": false,
+    "scope": "container",
+    "changes": [],
+    "errors": [
+      "mount_boundary:/workspace/supabase.local"
+    ],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [
+    "mount_boundary:/workspace/supabase.local",
+    "trace_evidence:trace_attribute_not_allowlisted"
+  ],
+  "dropped_count": 2,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_42c7be5170a941068b79f2a5c6d78815",
+      "case_id": "case_979716151f9d4237a07d743888113869",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "8a4fa46c4a7bbcb519b10440c964b663",
+          "span_id": "2a5a1c2270ffa479",
+          "parent_span_id": null,
+          "name": "invoke_agent foodassistant",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797385743497533185,
+          "end_time_unix_nano": 1797385743497611180,
+          "duration_nano": 77995,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "foodassistant.kuma",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 1,
+      "truncated": false,
+      "reasons": [
+        "trace_attribute_not_allowlisted"
+      ]
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 1,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_42c7be5170a941068b79f2a5c6d78815",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-66876dfe531631a0b3a68b1212a4126e",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "693e45f32e136049ded30c0f05387e9966fcbe93cdc173c169237ff70af0b8e3",
+          "size_bytes": 810,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d1021adaf84ccb112a2b4569c99e4609357e90e6f6a97332737d7853b02a84ca"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "partial",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": [
+        "capture_incomplete"
+      ]
+    }
+  }
+}

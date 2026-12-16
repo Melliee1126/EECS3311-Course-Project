@@ -503,7 +503,7 @@ function FoodApp() {
     const generation = ++askGeneration.current
     const token = accountApi.token
     const shown = forYou ? 'For you' : [message, ...chips].filter(Boolean).join(' · ')
-    const history = thread.slice(-8).map((turn) => ({ role: turn.role, text: turn.text }))
+    const history = thread.slice(-8).map((turn) => ({ role: turn.role, text: turn.text, picks: turn.picks }))
     if (activeId == null) setActiveId(crypto.randomUUID())
     setRecalled(null)
     setThread((current) => [...current, { role: 'user', text: shown, picks: [] }])

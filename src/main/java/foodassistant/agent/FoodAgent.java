@@ -590,6 +590,13 @@ public final class FoodAgent {
     public record Answer(String reply, List<Recommendation> recommendations, UserPreferences taste) {
     }
 
-    public record Turn(String role, String text) {
+    public record Turn(String role, String text, List<Restaurant> places) {
+        public Turn(String role, String text) {
+            this(role, text, List.of());
+        }
+
+        public Turn {
+            places = List.copyOf(places == null ? List.of() : places);
+        }
     }
 }

@@ -116,7 +116,7 @@ public final class AgentChat {
                             longitude,
                             forYou);
                     printAnswer(answer);
-                    remember(history, forYou ? "For you" : text, answer.reply());
+                    remember(history, forYou ? "For you" : text, answer);
                 } catch (IllegalArgumentException | IllegalStateException exception) {
                     System.err.println(exception.getMessage());
                 } catch (RuntimeException exception) {
@@ -200,10 +200,13 @@ public final class AgentChat {
         line.append(part.trim());
     }
 
-    private static void remember(List<FoodAgent.Turn> history, String asked, String reply) {
+    private static void remember(List<FoodAgent.Turn> history, String asked, FoodAgent.Answer answer) {
         history.add(new FoodAgent.Turn("user", asked));
-        if (reply != null && !reply.isBlank()) {
-            history.add(new FoodAgent.Turn("assistant", reply.strip()));
+        if (answer.reply() != null && !answer.reply().isBlank()) {
+            List<Restaurant> places = answer.recommendations().stream()
+                    .map(Recommendation::getRestaurant)
+                    .toList();
+            history.add(new FoodAgent.Turn("assistant", answer.reply().strip(), places));
         }
         int extra = history.size() - HISTORY_LIMIT;
         if (extra > 0) {

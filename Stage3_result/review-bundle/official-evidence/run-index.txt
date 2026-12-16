@@ -1,0 +1,12 @@
+No.  Run ID                                  Case ID                                Judge  Inputs  Case title
+---  --------------------------------------  --------------------------------------  -----  ------  ----------
+01   run_c47221efc6814983974f58034f6456f9  case_4a2a771ef7ef4d84899634d42da14bf8  issue       3  Restaurant Recommendation with Document Identity and Provenance
+02   run_b63828c7e55e4746bdeee8d8987e1014  case_76567f15d13d48b58a079b2878f2576f  issue       3  Rerank Toronto restaurant candidates for a budget-friendly vegetarian dinner
+03   run_b8358642059d46faad9416e858e2c517  case_d4a016c971b44b9bab80fa202cb6d6dc  issue       3  Restaurant Recommendation Query with Candidate Retrieval and Ranking
+04   run_fe643f9ff2454227ac0e1df91be9285b  case_dea8171f802641d9b138a9601409d911  issue       3  Toronto Restaurant Recommendations with Slate Constraints
+05   run_f1cae278a64a48ccad2564b2174f900b  case_a3b49c37ba56417388122495d237cc1b  issue       3  Restaurant Search with Field and Analyzer Configuration
+06   run_42c7be5170a941068b79f2a5c6d78815  case_979716151f9d4237a07d743888113869  issue       3  Restaurant Search with a Corrupted Place Record
+07   run_a9d4a1c67de843b096dd76806adb8232  case_2a5d0c118127407eb73d781f5426686b  issue       3  Toronto Restaurant Search with a Synthetic Place Result
+08   run_57edd153b6b4435783bc6a5fa686b1fb  case_c695b479b3cd492f91a8e36e8eec949d  issue       3  Toronto Restaurant Recommendations with Scoring and Slate Constraints
+09   run_b201074b773c49d29188101702e2920f  case_d8e375772d384fb2bb483f403de3df23  pass        3  Restaurant Recommendation Query with Retrieval Readback
+10   run_908f603cb4b946c39523079a8a17f704  case_79e39a5532a54916ace23af860046ee6  issue       3  Restaurant recommendation query with a malformed UTF-8 document

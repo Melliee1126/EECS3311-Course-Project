@@ -1,0 +1,148 @@
+{
+  "report_id": "judgment_75aad35b2e1f4813bae9d39b4599baca",
+  "run_id": "run_b63828c7e55e4746bdeee8d8987e1014",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The step-1 response lists four Toronto candidates with cuisine/relevance descriptions, but it does not provide an explicit price level for each candidate."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "low",
+      "message": "The step-1 user-facing message exceeds the 500-character limit."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "The step-2 response does not return the requested final ordered slate with per-position explanations; it only says no specific spots were found."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_76567f15d13d48b58a079b2878f2576f",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1",
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "passed",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "4ba04b6e04ba1f2366e9eb3ad73e6fb05ffa5c610edbff2376006a8264b35280",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "7b421c8fbc5686b7812e5608b67d8a9519f3a4dcdce6e2c22ed93fc24ebdb240",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "4ba04b6e04ba1f2366e9eb3ad73e6fb05ffa5c610edbff2376006a8264b35280",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "7b421c8fbc5686b7812e5608b67d8a9519f3a4dcdce6e2c22ed93fc24ebdb240",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "anomaly_observed",
+        "confidence": "high",
+        "severity": "low",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "4ba04b6e04ba1f2366e9eb3ad73e6fb05ffa5c610edbff2376006a8264b35280",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "4ba04b6e04ba1f2366e9eb3ad73e6fb05ffa5c610edbff2376006a8264b35280",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "7b421c8fbc5686b7812e5608b67d8a9519f3a4dcdce6e2c22ed93fc24ebdb240",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

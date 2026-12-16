@@ -626,7 +626,20 @@ public final class CollectionServer {
             if (clipped.length() > 800) {
                 clipped = clipped.substring(0, 800);
             }
-            turns.add(new FoodAgent.Turn(roleText, clipped));
+            List<Restaurant> places = new java.util.ArrayList<>();
+            if ("assistant".equals(roleText) && raw.get("picks") instanceof List<?> picks) {
+                for (Object pick : picks) {
+                    try {
+                        places.add(CollectionLibrary.restaurant(pick));
+                    } catch (IllegalArgumentException ignored) {
+                        // Ignore malformed client history entries; only validated places become context.
+                    }
+                    if (places.size() == 5) {
+                        break;
+                    }
+                }
+            }
+            turns.add(new FoodAgent.Turn(roleText, clipped, places));
             if (turns.size() == 8) {
                 break;
             }

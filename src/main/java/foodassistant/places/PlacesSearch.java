@@ -3,6 +3,7 @@ package foodassistant.places;
 import foodassistant.model.Location;
 import foodassistant.model.Restaurant;
 import foodassistant.server.Json;
+import foodassistant.telemetry.EvaluationObservability;
 
 import java.io.IOException;
 import java.net.URI;
@@ -76,11 +77,34 @@ public final class PlacesSearch {
                 .header("Referer", "http://localhost:8080/")
                 .POST(HttpRequest.BodyPublishers.ofString(body(text, latitude, longitude, priceLevels, includedType)))
                 .build();
-        HttpResponse<String> response = send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() != 200) {
-            throw new IllegalArgumentException(googleMessage(response.body()));
+        Map<String, Object> arguments = new LinkedHashMap<>();
+        arguments.put("textQuery", text);
+        arguments.put("includedType", includedType == null || includedType.isBlank() ? "restaurant" : includedType.trim());
+        arguments.put("latitude", latitude);
+        arguments.put("longitude", longitude);
+        arguments.put("priceLevels", priceLevels == null ? List.of() : priceLevels);
+        EvaluationObservability.Call observation = EvaluationObservability.tool("google_places_search", arguments);
+        try {
+            HttpResponse<String> response = send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() != 200) {
+                throw new IllegalArgumentException(googleMessage(response.body()));
+            }
+            List<Hit> found = hits(response.body());
+            List<Map<String, Object>> result = new ArrayList<>();
+            for (Hit hit : found) {
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("name", hit.restaurant().getName());
+                row.put("address", hit.restaurant().getAddress());
+                row.put("rating", hit.restaurant().getRating());
+                row.put("placeId", hit.restaurant().getRestId());
+                result.add(row);
+            }
+            observation.success(result);
+            return found;
+        } catch (RuntimeException error) {
+            observation.failure(error);
+            throw error;
         }
-        return hits(response.body());
     }
 
     public Photo photo(String name) {

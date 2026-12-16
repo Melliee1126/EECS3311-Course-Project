@@ -18,7 +18,7 @@ Search sends the text to the Java server, which asks Places API (New), biased to
 From the project root, compile once. Do this again after Java files change.
 
 ```
-javac -encoding UTF-8 -d out src/main/java/foodassistant/model/*.java src/main/java/foodassistant/collection/*.java src/main/java/foodassistant/review/*.java src/main/java/foodassistant/account/*.java src/main/java/foodassistant/instant/*.java src/main/java/foodassistant/places/*.java src/main/java/foodassistant/map/*.java src/main/java/foodassistant/feedback/*.java src/main/java/foodassistant/taste/*.java src/main/java/foodassistant/llm/*.java src/main/java/foodassistant/agent/*.java src/main/java/foodassistant/chat/*.java src/main/java/foodassistant/server/*.java src/main/java/foodassistant/cli/*.java
+javac -encoding UTF-8 -d out src/main/java/foodassistant/model/*.java src/main/java/foodassistant/collection/*.java src/main/java/foodassistant/review/*.java src/main/java/foodassistant/account/*.java src/main/java/foodassistant/instant/*.java src/main/java/foodassistant/places/*.java src/main/java/foodassistant/map/*.java src/main/java/foodassistant/feedback/*.java src/main/java/foodassistant/taste/*.java src/main/java/foodassistant/llm/*.java src/main/java/foodassistant/agent/*.java src/main/java/foodassistant/chat/*.java src/main/java/foodassistant/server/*.java src/main/java/foodassistant/cli/*.java src/main/java/foodassistant/telemetry/*.java
 ```
 
 ### Website

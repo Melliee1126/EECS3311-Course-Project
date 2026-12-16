@@ -1,6 +1,7 @@
 package foodassistant.llm;
 
 import foodassistant.server.Json;
+import foodassistant.telemetry.EvaluationObservability;
 
 import java.io.IOException;
 import java.net.URI;
@@ -62,18 +63,25 @@ public final class ExternalLLMClient {
                 .header("Authorization", "Bearer " + apiKey)
                 .POST(HttpRequest.BodyPublishers.ofString(Json.stringify(body)))
                 .build();
-        HttpResponse<String> response = send(request);
-        if (response.statusCode() == 401) {
-            throw new IllegalStateException("The language model rejected the API key in supabase.local.");
+        EvaluationObservability.Call observation = EvaluationObservability.model(model, payload);
+        try {
+            HttpResponse<String> response = send(request);
+            if (response.statusCode() == 401) {
+                throw new IllegalStateException("The language model rejected the API key in supabase.local.");
+            }
+            if (response.statusCode() != 200) {
+                throw new IllegalStateException("The language model did not answer.");
+            }
+            String text = content(response.body());
+            if (text.isBlank()) {
+                throw new IllegalStateException("The language model did not answer.");
+            }
+            observation.success(Map.of("role", "assistant", "content", text));
+            return text;
+        } catch (RuntimeException error) {
+            observation.failure(error);
+            throw error;
         }
-        if (response.statusCode() != 200) {
-            throw new IllegalStateException("The language model did not answer.");
-        }
-        String text = content(response.body());
-        if (text.isBlank()) {
-            throw new IllegalStateException("The language model did not answer.");
-        }
-        return text;
     }
 
     private HttpResponse<String> send(HttpRequest request) {

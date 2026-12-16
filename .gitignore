@@ -1,4 +1,5 @@
 out/
+kuma-eval/target/
 *.class
 supabase.local
 data/

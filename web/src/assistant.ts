@@ -37,6 +37,7 @@ const EMPTY_TASTE: TasteSnapshot = {
 export type ChatTurn = {
   role: 'user' | 'assistant'
   text: string
+  picks?: SuggestedRestaurant[]
 }
 
 export async function askAssistant(

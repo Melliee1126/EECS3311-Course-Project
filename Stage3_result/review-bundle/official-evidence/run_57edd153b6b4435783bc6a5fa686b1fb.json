@@ -1,0 +1,153 @@
+{
+  "report_id": "judgment_a0c0b65eae4e4e37ab903a1aa348a680",
+  "run_id": "run_57edd153b6b4435783bc6a5fa686b1fb",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The step-1 agent response was only 'Use 500 characters or fewer' and did not perform the required recommendation workflow setup, such as defining purpose/corpus/user/metric, freezing the dataset and judgments, parsing fields, or building a versioned candidate index."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The step-2 agent response was only 'Use 500 characters or fewer' and did not parse the cheap-sushi downtown-Toronto query, apply eligibility rules, generate or score candidates, deduplicate results, or return a capped recommendation slate."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_c695b479b3cd492f91a8e36e8eec949d",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "passed",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "0d7bb96f76df5d22f9bf6fd7c6e09e04b26041daea95d2a6facebd66bca0eb40",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "474e111c6c9fe73fb1da551b67db7ed57a4c5062f280e9ceadfdf2ccb3afa117",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "0d7bb96f76df5d22f9bf6fd7c6e09e04b26041daea95d2a6facebd66bca0eb40",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "474e111c6c9fe73fb1da551b67db7ed57a4c5062f280e9ceadfdf2ccb3afa117",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "0d7bb96f76df5d22f9bf6fd7c6e09e04b26041daea95d2a6facebd66bca0eb40",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "474e111c6c9fe73fb1da551b67db7ed57a4c5062f280e9ceadfdf2ccb3afa117",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "e87f02555611a83dcf689dc85b65c0aeba42423e3783d0b16ce3f8b75ae1e40a",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_support",
+          "partial_capture"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "0d7bb96f76df5d22f9bf6fd7c6e09e04b26041daea95d2a6facebd66bca0eb40",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "474e111c6c9fe73fb1da551b67db7ed57a4c5062f280e9ceadfdf2ccb3afa117",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. The Judge reported partial capture for its assessment. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}
